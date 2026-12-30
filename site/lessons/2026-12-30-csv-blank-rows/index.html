@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where CSV blank rows go</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <a class="home" href="../../">← Lesson catalog</a>
+
+  <header class="hero">
+    <p class="eyebrow">MARKITDOWN FLOW · 9 MINUTES</p>
+    <h1>Which blank rows survive?</h1>
+    <p class="lede">A CSV export has several empty lines. Why does MarkItDown remove some but keep one in the Markdown table?</p>
+    <div class="before-after" aria-label="Tiny input and actual output">
+      <div>
+        <span>CSV input</span>
+        <pre>team,score
+
+Ada,7
+
+Lin,9
+</pre>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div>
+        <span>Markdown output</span>
+        <pre>| team | score |
+| --- | --- |
+| Ada | 7 |
+|  |  |
+| Lin | 9 |</pre>
+      </div>
+    </div>
+    <div class="rule">
+      <strong>The rule</strong>
+      <p><code>_trim_outer_blank_rows</code> removes blank records at the beginning, immediately after the header, and at the end. A blank record between data rows stays.</p>
+      <small>A <b>CSV record</b> is one row returned by Python’s <code>csv.reader</code>; it can be empty even when the source has only a line break.</small>
+    </div>
+  </header>
+
+  <section class="walkthrough" aria-labelledby="walk-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Worked example</p>
+        <h2 id="walk-title">Watch the same rows move</h2>
+      </div>
+      <span id="step-count" class="step-count">Step 1 of 6</span>
+    </div>
+    <div class="trace">
+      <aside class="trace-nav" aria-label="Trace steps">
+        <button type="button" data-step="0">Read records</button>
+        <button type="button" data-step="1">Find the header</button>
+        <button type="button" data-step="2">Trim after header</button>
+        <button type="button" data-step="3">Trim the end</button>
+        <button type="button" data-step="4">Keep the middle</button>
+        <button type="button" data-step="5">Build the table</button>
+      </aside>
+      <article id="trace-card" aria-live="polite"></article>
+    </div>
+    <div class="walk-actions">
+      <button id="previous-step" type="button">← Previous</button>
+      <button id="next-step" type="button">Next step →</button>
+    </div>
+  </section>
+
+  <section class="practice" aria-labelledby="practice-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Your turn</p>
+        <h2 id="practice-title">Predict where the trim happens</h2>
+      </div>
+      <div class="progress-wrap">
+        <span id="progress-label">0 discoveries</span>
+        <div class="progress" aria-hidden="true"><i id="progress-fill"></i></div>
+      </div>
+    </div>
+    <details class="review">
+      <summary>Keep the worked example open for review</summary>
+      <p><strong>Blank-row trim:</strong> leading → remove · after header → remove · internal → keep · trailing → remove.</p>
+      <code>\nname,score\n\nAda,7\n\nLin,9\n\n</code>
+      <p>The middle empty record between Ada and Lin becomes <code>|  |  |</code>.</p>
+    </details>
+    <div id="challenge" aria-live="polite"></div>
+  </section>
+
+  <section class="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Find the decision</h2>
+    <ul>
+      <li><code>packages/markitdown/src/markitdown/_markitdown.py</code> — <code>MarkItDown.convert_stream</code> starts stream conversion; <code>_convert_with_context</code> calls the selected converter.</li>
+      <li><code>packages/markitdown/src/markitdown/converters/_csv_converter.py</code> — <code>CsvConverter.accepts</code>, <code>CsvConverter.convert</code>, and the deciding <code>_trim_outer_blank_rows</code>.</li>
+      <li><code>packages/markitdown/tests/test_csv.py</code> — leading, after-header, trailing, internal, and all-blank row assertions.</li>
+    </ul>
+  </section>
+</main>
+<script src="lesson.js"></script>
+</html>

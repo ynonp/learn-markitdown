@@ -1,0 +1,10 @@
+{
+  "title": "Where CSV blank rows go",
+  "summary": "Predict how MarkItDown trims leading, after-header, internal, trailing, and all-blank CSV records before building a Markdown table.",
+  "minutes": 9,
+  "sources": [
+    "packages/markitdown/src/markitdown/_markitdown.py — MarkItDown.convert_stream and _convert_with_context",
+    "packages/markitdown/src/markitdown/converters/_csv_converter.py — CsvConverter.convert and _trim_outer_blank_rows",
+    "packages/markitdown/tests/test_csv.py — CSV blank-row conversion regressions"
+  ]
+}
