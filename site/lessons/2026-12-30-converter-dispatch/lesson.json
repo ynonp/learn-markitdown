@@ -1,0 +1,12 @@
+{
+  "title": "Who gets the document first?",
+  "summary": "Follow MarkItDown's converter-dispatch mechanism through StreamInfo guesses, priority ordering, stream rewind, failure fallback, and plugin placement.",
+  "minutes": 10,
+  "sources": [
+    "packages/markitdown/src/markitdown/_markitdown.py — MarkItDown.convert, _get_stream_info_guesses, _convert_with_context, register_converter",
+    "packages/markitdown/src/markitdown/_base_converter.py — DocumentConverter.accepts stream-position contract",
+    "packages/markitdown/src/markitdown/converters/_zip_converter.py — ZipConverter.convert nested member dispatch",
+    "packages/markitdown/tests/test_zip.py — test_zip_member_docx_converts_as_docx",
+    "packages/markitdown/tests/test_module_vectors.py — test_guess_stream_info and conversion vectors"
+  ]
+}

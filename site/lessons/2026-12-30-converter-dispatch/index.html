@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Follow MarkItDown's converter dispatch</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <a class="home" href="../../" aria-label="Back to lesson index">← All lessons</a>
+  <header class="hero">
+    <p class="eyebrow">DAILY CODE TUTOR · 10 MIN</p>
+    <h1>Who gets the document first?</h1>
+    <p class="lede">Trace MarkItDown's dispatch mechanism from a source guess to the first converter that returns a result.</p>
+    <div class="goal"><strong>Your goal</strong><span>Predict converter order, explain a wrong-format diagnosis, and choose a safe plugin priority.</span></div>
+  </header>
+
+  <section class="map" aria-labelledby="map-title">
+    <h2 id="map-title">The dispatch path</h2>
+    <ol>
+      <li><span>1</span><div><b>Open the source</b><code>convert()</code> routes paths, streams, responses, and URIs into a conversion entry point.</div></li>
+      <li><span>2</span><div><b>Build guesses</b><code>_get_stream_info_guesses()</code> combines hints with mimetype, extension, and charset detection.</div></li>
+      <li><span>3</span><div><b>Try converters</b>For each guess, visit priority-sorted registrations and call <code>accepts()</code>, then <code>convert()</code>.</div></li>
+      <li><span>4</span><div><b>Return or continue</b>The first result wins. Ordinary failures are recorded and fallback continues; resource-limit failures stop immediately.</div></li>
+    </ol>
+  </section>
+
+  <section class="lesson" aria-live="polite">
+    <div class="status">
+      <span id="progress">Challenge 1 of 4</span>
+      <strong id="score">Score 0 / 4</strong>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="meter-fill"></i></div>
+    <div id="question"></div>
+  </section>
+
+  <section class="sources">
+    <h2>Source trail</h2>
+    <p>The lesson checks these implementation points and regressions:</p>
+    <ul>
+      <li><code>packages/markitdown/src/markitdown/_markitdown.py</code> — <code>MarkItDown.convert</code>, <code>_get_stream_info_guesses</code>, <code>_convert_with_context</code>, <code>register_converter</code></li>
+      <li><code>packages/markitdown/src/markitdown/_base_converter.py</code> — the <code>accepts</code> stream-position contract</li>
+      <li><code>packages/markitdown/src/markitdown/converters/_zip_converter.py</code> — nested member conversion and outer metadata removal</li>
+      <li><code>packages/markitdown/tests/test_zip.py</code> — <code>test_zip_member_docx_converts_as_docx</code></li>
+      <li><code>packages/markitdown/tests/test_module_vectors.py</code> — local, stream, URI, and missing-hint conversion vectors</li>
+    </ul>
+  </section>
+</main>
+<script src="lesson.js"></script>
+</html>
