@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One budget for every archive inside</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <a class="home" href="../../">← All lessons</a>
+  <header class="hero">
+    <p class="eyebrow">DAILY CODE TUTOR · 12 MIN</p>
+    <h1>One budget for every archive inside</h1>
+    <p class="lede">A ZIP can contain another ZIP. A DOCX and XLSX are ZIP containers too. Why can opening one of those files affect the budget of the whole conversion?</p>
+    <div class="question-box">
+      <span>The concrete question</span>
+      <p><code>parcel.zip</code> contains an <code>inner.zip</code> that expands to 7 bytes. Inside is <code>hello.txt</code>, 5 bytes. With a 10-byte total limit, what does MarkItDown return?</p>
+      <strong>Actual result: <code>ArchiveLimitExceeded: Archive total expansion limit exceeded</code></strong>
+      <small>The outer archive has already charged 7 bytes; the inner file needs 5 more.</small>
+    </div>
+    <div class="goal"><strong>Your goal</strong><p>Predict which boundary stops an archive read, explain why no partial Markdown escapes, and find the shared-budget implementation.</p></div>
+  </header>
+
+  <section class="flow" aria-labelledby="flow-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">THE LARGER CONVERSION FLOW</p><h2 id="flow-title">From public request to Markdown</h2></div>
+    </div>
+    <ol class="flow-map">
+      <li><span>1</span><b>Open</b><code>MarkItDown.convert()</code></li>
+      <li><span>2</span><b>Guess format</b><code>StreamInfo</code></li>
+      <li class="today"><span>3</span><b>Budget + dispatch</b><code>archive_context()</code></li>
+      <li><span>4</span><b>Read container</b><code>open_archive()</code></li>
+      <li><span>5</span><b>Return result</b><code>DocumentConverterResult</code></li>
+    </ol>
+    <p class="term"><strong>Archive budget</strong> = a shared counter and set of limits for one conversion. <strong>Expanded bytes</strong> are the bytes a ZIP member produces after decompression, not the compressed bytes stored on disk.</p>
+  </section>
+
+  <section class="walkthrough" aria-labelledby="trace-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">A · DEMONSTRATE</p><h2 id="trace-title">Follow the same parcel in both directions</h2></div>
+      <span id="demo-count" class="pill">Step 1 of 5</span>
+    </div>
+    <div class="fixed-input" id="demo-input"></div>
+    <div class="trace-layout">
+      <nav id="demo-nav" class="trace-nav" aria-label="Trace steps"></nav>
+      <article id="demo-card" class="trace-card" aria-live="polite"></article>
+    </div>
+    <div class="trace-actions">
+      <button id="demo-prev" type="button">← Previous handoff</button>
+      <button id="demo-next" type="button">Next handoff →</button>
+    </div>
+  </section>
+
+  <section class="practice" aria-labelledby="practice-title">
+    <div class="section-heading">
+      <div><p class="eyebrow">PLAY THE MODEL</p><h2 id="practice-title">Move each member into the reader</h2></div>
+      <div class="progress-wrap"><span id="practice-progress">0 of 3 discoveries</span><div class="progress"><i id="progress-fill"></i></div></div>
+    </div>
+    <p class="intro">Route archive members yourself. A move is checked in archive order, charged to the same budget, and immediately reflected in the path and preview.</p>
+    <details class="review">
+      <summary>Keep the rule visible</summary>
+      <p><code>archive_context()</code> creates one budget only when no current budget exists. Nested <code>open_archive()</code> calls reuse it. Before a member is opened, its size and the remaining total are checked. A failed budget is terminal, even if a converter tries to catch the exception.</p>
+    </details>
+    <div id="game" aria-live="polite"></div>
+  </section>
+
+  <section class="source-trail" aria-labelledby="sources-title">
+    <p class="eyebrow">SOURCE TRAIL</p>
+    <h2 id="sources-title">Where this rule lives</h2>
+    <div class="source-grid">
+      <article><code>_markitdown.py</code><p><code>MarkItDown._convert</code> wraps dispatch in <code>archive_context</code>. Recursive <code>convert_stream</code> calls stay inside that context.</p></article>
+      <article><code>_archive.py</code><p><code>archive_context</code> owns the conversion-wide <code>_ArchiveBudget</code>. <code>ArchiveReader._chunks</code> enforces member and total limits.</p></article>
+      <article><code>_zip_converter.py</code><p><code>ZipConverter.convert</code> copies each member, then dispatches it again through the same <code>MarkItDown</code> instance.</p></article>
+      <article><code>tests/test_zip.py</code><p><code>test_nested_zip_shares_byte_budget</code> proves the outer member and inner content share one total. Other regressions prove depth and entry failures remain terminal.</p></article>
+    </div>
+  </section>
+</main>
+<script src="lesson.js"></script>
+</html>

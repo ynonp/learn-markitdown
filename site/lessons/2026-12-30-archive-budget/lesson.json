@@ -1,0 +1,13 @@
+{
+  "title": "One budget for every archive inside",
+  "summary": "Route ZIP members through MarkItDown and discover how one shared archive budget follows nested conversion until the result succeeds or a limit is exceeded.",
+  "minutes": 12,
+  "sources": [
+    "packages/markitdown/src/markitdown/_markitdown.py — MarkItDown._convert and _convert_with_context",
+    "packages/markitdown/src/markitdown/_archive.py — ArchiveLimits, archive_context, open_archive and ArchiveReader._chunks",
+    "packages/markitdown/src/markitdown/converters/_zip_converter.py — ZipConverter.convert",
+    "packages/markitdown/tests/test_zip.py — test_nested_zip_shares_byte_budget, test_nested_zip_limits_are_terminal and test_limit_failure_remains_terminal_if_caught",
+    "packages/markitdown/tests/test_docx.py — DOCX preprocessing archive-limit tests",
+    "packages/markitdown/tests/test_xlsx.py — XLSX repair and image archive-limit tests"
+  ]
+}
