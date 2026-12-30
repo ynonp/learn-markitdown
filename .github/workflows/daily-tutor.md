@@ -9,6 +9,7 @@ permissions:
   copilot-requests: none
 engine:
   id: copilot
+  model: claude-sonnet-5.6
 max-ai-credits: 16
 max-daily-ai-credits: 20
 timeout-minutes: 20
