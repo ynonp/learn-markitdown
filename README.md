@@ -3,8 +3,10 @@
 [Practice the lessons](https://ynonp.github.io/learn-markitdown/) · [Source project](https://github.com/ynonp/markitdown) · [Brief](https://github.com/ynonp/markitdown/issues/1)
 
 Daily Code Tutor runs at 06:17 UTC and can also be dispatched from Actions.
-It reads a tarball of the source project's main branch and prior lesson metadata.
-It needs no access token for the source project. The agent gets 20 minutes and
+It fetches the tip of MarkItDown's main branch with Git using the job's built-in
+read-only `GITHUB_TOKEN`. This works because the source is public. Only the
+exported files and prior lessons reach the tutor. The temporary Git database
+is deleted before the agent starts. The agent gets 20 minutes and
 16 AI credits. The independent threat check gets 4 credits. Setup, review and
 publication run outside the agent timeout.
 

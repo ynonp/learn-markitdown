@@ -17,11 +17,10 @@ tools:
   bash: true
   playwright:
 steps:
-  - name: Download source snapshot
-    shell: bash
-    run: |
-      mkdir -p /tmp/gh-aw/agent/source
-      curl -fsSL https://codeload.github.com/ynonp/markitdown/tar.gz/refs/heads/main | tar -xz --strip-components=1 -C /tmp/gh-aw/agent/source
+  - name: Fetch MarkItDown source with Git
+    env:
+      SOURCE_TOKEN: ${{ github.token }}
+    run: bash scripts/snapshot.sh
 safe-outputs:
   threat-detection:
     max-ai-credits: 4
