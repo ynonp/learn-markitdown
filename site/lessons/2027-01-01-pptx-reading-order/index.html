@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How MarkItDown reads PowerPoint slide order</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <a class="home" href="../../">← All lessons</a>
+
+  <header class="hero">
+    <p class="eyebrow">DAILY CODE TUTOR · 12 MIN</p>
+    <h1>How does a slide become a reading order?</h1>
+    <p class="lede">A PowerPoint stores shapes in its own package order. MarkItDown turns their <code>(top, left)</code> positions into the order a reader sees.</p>
+
+    <div class="opening-example" aria-labelledby="opening-question">
+      <div>
+        <p class="label">OPENING QUESTION</p>
+        <h2 id="opening-question">With two shapes on the same row, which line comes first?</h2>
+        <p>Input: <strong>Team is ready</strong> at <code>(top 100, left 20)</code> and <strong>Ship Friday</strong> at <code>(top 100, left 220)</code>.</p>
+        <a class="start" href="#lesson-workbench">Trace the live model ↓</a>
+      </div>
+      <div class="opening-output">
+        <p class="label">ACTUAL OUTPUT</p>
+        <pre>Team is ready
+Ship Friday</pre>
+      </div>
+    </div>
+  </header>
+
+  <section class="why" aria-labelledby="why-title">
+    <div>
+      <p class="eyebrow">WHY IT EXISTS</p>
+      <h2 id="why-title">Visual order is not package order</h2>
+    </div>
+    <p>Without a sorting step, Markdown could follow the order shapes were created or pasted into the deck. This mechanism preserves the reader-facing layout instead, and also recurses into grouped shapes before moving to the next slide-level shape.</p>
+  </section>
+
+  <section class="flow-map" aria-labelledby="flow-title">
+    <div class="section-heading">
+      <p class="eyebrow">THE LARGER FLOW</p>
+      <h2 id="flow-title">Follow one public request to Markdown</h2>
+    </div>
+    <ol class="flow">
+      <li><span>01</span><b>Open</b><code>MarkItDown.convert()</code></li>
+      <li><span>02</span><b>Dispatch</b><code>PptxConverter.accepts()</code></li>
+      <li class="today"><span>03</span><b>Order shapes</b><code>convert() + sort</code><small>TODAY</small></li>
+      <li><span>04</span><b>Render kinds</b><code>get_shape_content()</code></li>
+      <li><span>05</span><b>Return</b><code>DocumentConverterResult</code></li>
+    </ol>
+  </section>
+
+  <section class="workbench" id="lesson-workbench" aria-labelledby="workbench-title">
+    <div class="workbench-top">
+      <div>
+        <p class="eyebrow">PLAYABLE MODEL</p>
+        <h2 id="workbench-title">Route the slide through the converter</h2>
+      </div>
+      <div class="progress-copy"><strong id="progress-label">A · Demonstrate</strong><span id="score-label">0 of 3 predictions</span></div>
+    </div>
+    <div class="progress-track" aria-hidden="true"><i id="progress-fill"></i></div>
+    <nav class="scenario-nav" id="scenario-nav" aria-label="Lesson scenarios"></nav>
+    <div id="scenario-panel" class="scenario-panel" aria-live="polite"></div>
+  </section>
+
+  <section class="terms" aria-labelledby="terms-title">
+    <p class="eyebrow">INTERNAL TERMS</p>
+    <h2 id="terms-title">Words you will meet</h2>
+    <dl>
+      <div><dt>Shape</dt><dd>A PowerPoint object such as a title, text box, table, chart, picture, or group.</dd></div>
+      <div><dt>Reading order</dt><dd>The sequence MarkItDown emits, derived from each shape's coordinates rather than package insertion order.</dd></div>
+      <div><dt>Sort key</dt><dd>The value Python compares: here, <code>(top, left)</code>, with missing coordinates treated as negative infinity.</dd></div>
+    </dl>
+  </section>
+
+  <section class="sources" aria-labelledby="sources-title">
+    <p class="eyebrow">SOURCE TRAIL</p>
+    <h2 id="sources-title">Where to look next</h2>
+    <ul>
+      <li><code>packages/markitdown/src/markitdown/_markitdown.py</code> — <code>MarkItDown.convert</code>, <code>convert_stream</code>, <code>_get_stream_info_guesses</code>, and <code>_convert_with_context</code></li>
+      <li><code>packages/markitdown/src/markitdown/converters/_pptx_converter.py</code> — <code>PptxConverter.accepts</code>, <code>convert</code>, <code>get_shape_content</code>, image/table/chart rendering, and notes</li>
+      <li><code>packages/markitdown/tests/test_pptx.py</code> — <code>test_inherited_hook_receives_real_images_and_options_in_reading_order</code>, <code>test_replacements_keep_native_table_chart_notes_and_slide_placement</code>, and <code>test_group_images_follow_native_negative_and_zero_coordinate_order</code></li>
+    </ul>
+  </section>
+</main>
+<script src="lesson.js"></script>
+</html>
