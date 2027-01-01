@@ -1,0 +1,10 @@
+{
+  "title": "How a slide becomes a reading order",
+  "summary": "Route PowerPoint shapes by their top and left coordinates, recurse through groups, and predict where notes land in MarkItDown's Markdown output.",
+  "minutes": 12,
+  "sources": [
+    "packages/markitdown/src/markitdown/_markitdown.py — MarkItDown.convert, convert_stream, _get_stream_info_guesses and _convert_with_context",
+    "packages/markitdown/src/markitdown/converters/_pptx_converter.py — PptxConverter.accepts, convert and get_shape_content",
+    "packages/markitdown/tests/test_pptx.py — reading-order, native content, notes and grouped-image regressions"
+  ]
+}
