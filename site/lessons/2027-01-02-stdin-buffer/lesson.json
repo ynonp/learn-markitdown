@@ -1,0 +1,14 @@
+{
+  "title": "Make a one-way pipe rewindable",
+  "summary": "Route CLI bytes across MarkItDown's stream boundary and predict when a source is copied, rewound, and handed to a converter.",
+  "minutes": 11,
+  "sources": [
+    "packages/markitdown/src/markitdown/__main__.py — _StdinReader and main",
+    "packages/markitdown/src/markitdown/_markitdown.py — MarkItDown.convert_stream and _get_stream_info_guesses",
+    "packages/markitdown/src/markitdown/_base_converter.py — DocumentConverter stream-position contract",
+    "packages/markitdown/src/markitdown/converters/_html_converter.py — HtmlConverter.convert",
+    "packages/markitdown/src/markitdown/converters/_csv_converter.py — CsvConverter.convert",
+    "packages/markitdown/tests/test_cli_misc.py — test_windows_pipe_input_is_buffered_before_conversion",
+    "packages/markitdown/tests/test_module_misc.py — test_buffered_input_without_writable_disk"
+  ]
+}

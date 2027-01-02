@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make a one-way pipe rewindable · Learn MarkItDown</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <a class="home" href="../../">← All lessons</a>
+  <header class="hero">
+    <p class="eyebrow">DAILY CODE TUTOR · 11 MIN</p>
+    <h1>Make a one-way pipe rewindable.</h1>
+    <p class="lede">A converter is allowed to peek, retry, and read from the start. Stdin is not. Trace the boundary that makes those expectations compatible.</p>
+  </header>
+
+  <section class="opening" aria-labelledby="opening-title">
+    <div>
+      <p class="label">Start with a concrete question</p>
+      <h2 id="opening-title">If a pipe only flows forward, how can MarkItDown convert this?</h2>
+      <p>CLI input: <code>printf '&lt;h1&gt;Hello&lt;/h1&gt;' | markitdown -x html</code></p>
+      <p><strong>Actual output:</strong></p>
+      <pre># Hello</pre>
+    </div>
+    <div class="answer-tease">
+      <span>Answer</span>
+      <strong>Change the source, not the converter.</strong>
+      <p>MarkItDown copies one-way bytes into a seekable in-memory stream, rewinds it, and only then starts detection.</p>
+    </div>
+  </section>
+
+  <section class="why" aria-labelledby="why-title">
+    <div><p class="label">Why this boundary exists</p><h2 id="why-title">Guessing is a replaying job.</h2></div>
+    <p><strong>Without the copy,</strong> content detection could consume the first bytes, leaving the chosen converter at the end of the input. The converter contract therefore assumes a cursor can return to its starting position; the public input boundary supplies that property.</p>
+  </section>
+
+  <section class="map" aria-labelledby="map-title">
+    <div class="section-heading"><p class="label">The larger conversion flow</p><h2 id="map-title">From a shell command to Markdown</h2></div>
+    <ol class="flow">
+      <li><span>1</span><b>Public entry</b><code>CLI main()</code><small>parse hints</small></li>
+      <li class="today"><span>2</span><b>Normalize stream</b><code>convert_stream()</code><small>TODAY</small></li>
+      <li><span>3</span><b>Detect format</b><code>_get_stream_info_guesses()</code><small>peek + rewind</small></li>
+      <li><span>4</span><b>Choose converter</b><code>accepts() → convert()</code><small>reuse cursor</small></li>
+      <li><span>5</span><b>Return result</b><code>DocumentConverterResult</code><small>normalize text</small></li>
+    </ol>
+  </section>
+
+  <section class="workbench" aria-labelledby="workbench-title">
+    <div class="workbench-top">
+      <div><p class="label">Playable model</p><h2 id="workbench-title">Move the bytes across the boundary</h2></div>
+      <div class="progress-copy"><span id="progress-label">Scenario A · 1 of 4</span><strong id="discoveries">0 discoveries</strong></div>
+    </div>
+    <div class="progress-track" aria-hidden="true"><i id="progress-fill"></i></div>
+    <nav class="scenario-nav" aria-label="Lesson scenarios" id="scenario-nav"></nav>
+    <div id="scenario"></div>
+  </section>
+
+  <section class="terms" aria-labelledby="terms-title">
+    <p class="label">Internal terms</p><h2 id="terms-title">Vocabulary at the boundary</h2>
+    <dl>
+      <div><dt>seekable stream</dt><dd>A file-like object whose cursor can jump with <code>seek()</code>, so code can revisit bytes.</dd></div>
+      <div><dt>one-way stream</dt><dd>A source such as stdin or a network pipe that advances on read but cannot reliably go backward.</dd></div>
+      <div><dt>StreamInfo</dt><dd>Hints carried beside the bytes: extension, MIME type, charset, filename, local path, and URL.</dd></div>
+    </dl>
+  </section>
+
+  <section class="sources">
+    <p class="label">Where to look next</p><h2>Source trail</h2>
+    <ul>
+      <li><code>packages/markitdown/src/markitdown/__main__.py</code> — <code>_StdinReader</code> and <code>main</code></li>
+      <li><code>packages/markitdown/src/markitdown/_markitdown.py</code> — <code>MarkItDown.convert_stream</code>, <code>_get_stream_info_guesses</code></li>
+      <li><code>packages/markitdown/src/markitdown/_base_converter.py</code> — <code>DocumentConverter.accepts</code> position contract</li>
+      <li><code>packages/markitdown/tests/test_cli_misc.py</code> — <code>test_windows_pipe_input_is_buffered_before_conversion</code></li>
+      <li><code>packages/markitdown/tests/test_module_misc.py</code> — <code>test_buffered_input_without_writable_disk</code></li>
+    </ul>
+  </section>
+</main>
+<script src="lesson.js"></script>
+</html>
